@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8eeee">
+<meta name="description" content="WD COSMETICS - كوزمتك ود. تسوقي مستحضرات التجميل والعناية بالبشرة والعطور في العراق مع الطلب عبر واتساب والدفع عند الاستلام.">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="WD COSMETICS | كوزمتك ود">
+<meta property="og:description" content="مستحضرات التجميل والعناية والجمال مع التوصيل في العراق.">
+<meta property="og:type" content="website">
+<title>COSMETIC WD | كوزمتك ود</title>
+<style>
+:root{--rose:#b87983;--rose-dark:#87545e;--pink:#f8eeee;--cream:#fffaf7;--ink:#49383b;--muted:#88777a;--line:#eadcda}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}
+.topbar{background:#87545e;color:#fff;text-align:center;padding:9px 14px;font-size:13px}
+header{background:#fffaf7;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:auto;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-family:Georgia,serif;letter-spacing:2px;font-size:25px;font-weight:bold;color:var(--rose-dark)}
+.brand small{display:block;font:12px Tahoma;letter-spacing:1px;text-align:center;margin-top:3px}
+.navlinks{display:flex;gap:22px;font-size:14px;color:#705d61}
+.cartbtn,.primary{border:0;background:var(--rose-dark);color:white;border-radius:24px;padding:11px 18px;cursor:pointer}
+.hero{max-width:1180px;margin:25px auto 30px;padding:0 22px}
+.hero-inner{min-height:320px;border-radius:24px;background:linear-gradient(110deg,rgba(255,250,247,.95),rgba(248,238,238,.72)),;background-color:#f4e5e4;display:flex;align-items:center;padding:48px 7%;overflow:hidden}
+.hero-copy{max-width:520px}.eyebrow{color:var(--rose);letter-spacing:2px;font-size:12px;font-weight:bold}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.25;margin:12px 0;color:#69464e}
+.hero p{color:#806d70;line-height:1.9;margin:0 0 22px}
+.section{max-width:1180px;margin:0 auto;padding:10px 22px 35px}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px}
+h2{font-size:24px;color:#69464e;margin:0}.sub{font-size:13px;color:var(--muted);margin-top:7px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}
+.cat{border:1px solid var(--line);background:white;border-radius:17px;padding:20px 12px;text-align:center;cursor:pointer;color:#76585e;transition:.2s}
+.cat:hover,.cat.active{background:var(--pink);border-color:#d7aab0}.cat span{display:block;font-size:28px;margin-bottom:9px}
+.tools{display:flex;gap:10px;margin:20px 0;flex-wrap:wrap}.tools input,.tools select{border:1px solid var(--line);border-radius:12px;background:white;padding:12px;color:var(--ink)}
+.tools input{flex:1;min-width:180px}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.product{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden}
+.product .photo{height:190px;background:linear-gradient(135deg,#f7e9e8,#eee0d9);display:grid;place-items:center;color:#a77c82;font-size:48px}
+.product img{width:100%;height:100%;object-fit:cover}
+.product-info{padding:14px}.tag{font-size:11px;color:var(--rose);margin-bottom:7px}.product h3{font-size:15px;margin:0 0 9px;min-height:38px}.price{font-weight:bold;color:#80515b;margin-bottom:12px}
+.add{width:100%;border:1px solid #c9949c;background:#fff8f8;color:#87545e;border-radius:10px;padding:10px;cursor:pointer}.add:hover{background:var(--rose-dark);color:white}
+footer{background:#f4e7e5;padding:30px 22px;text-align:center;color:#76585e;margin-top:20px}.footer-brand{font: bold 22px Georgia;letter-spacing:2px}
+.overlay{display:none;position:fixed;inset:0;background:#24171988;z-index:10;justify-content:center;align-items:center;padding:15px}.overlay.show{display:flex}
+.panel{background:#fffaf7;border-radius:20px;width:min(560px,100%);max-height:90vh;overflow:auto;padding:22px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.close{border:0;background:#f3e5e4;border-radius:50%;width:35px;height:35px;cursor:pointer}
+.cartrow{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:12px 0;gap:10px}.qty{display:flex;align-items:center;gap:9px}.qty button{border:1px solid var(--line);background:white;border-radius:8px;padding:4px 9px;cursor:pointer}
+.total{display:flex;justify-content:space-between;font-weight:bold;font-size:18px;padding:17px 0}
+.field{display:block;margin:12px 0}.field span{display:block;font-size:13px;margin-bottom:6px;color:#705d61}.field input,.field select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:white}
+.checkout{width:100%;padding:14px;border:0;border-radius:12px;background:#218c58;color:white;cursor:pointer;font-weight:bold}
+ .empty{text-align:center;color:var(--muted);padding:25px}
+.admin-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.admin-actions{display:flex;gap:6px;flex-shrink:0}.admin-actions button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 9px;cursor:pointer;color:#76585e}
+.admin-actions .delete{color:#a33;border-color:#e7caca}
+.note{font-size:12px;color:var(--muted);line-height:1.8}
+@media(max-width:800px){.navlinks{display:none}.products{grid-template-columns:repeat(2,1fr)}.categories{grid-template-columns:repeat(2,1fr)}.hero-inner{min-height:270px;padding:30px 7%}.product .photo{height:155px}}
+@media(max-width:420px){.products{gap:10px}.product-info{padding:10px}.product h3{font-size:13px}.product .photo{height:135px}.brand{font-size:20px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div class="topbar">توصيل لجميع محافظات العراق • الطلب والدفع عند الاستلام</div>
+<header><div class="nav">
+  <a class="brand" href="#">COSMETIC WD<small>كوزمتك ود</small></a>
+  <nav class="navlinks"><a href="#home">الرئيسية</a><a href="#categories">الأقسام</a><a href="#products">المنتجات</a><a href="#contact">تواصل معنا</a></nav>
+  <div style="display:flex;gap:8px;align-items:center"><button class="cartbtn" onclick="openCart()">السلة <span id="cartCount">0</span> 🛍</button></div>
+</div></header>
+<main id="home">
+<section class="hero"><div class="hero-inner"><div class="hero-copy">
+  <div class="eyebrow">COSMETIC WD • BEAUTY & CARE</div>
+  <h1>جمالكِ يستحق<br>كل هذا الاهتمام</h1>
+  <p>اكتشفي اختياراتنا من مستحضرات التجميل والعناية، وتسوقي بسهولة أينما كنتِ في العراق.</p>
+  <a class="primary" href="#products" style="display:inline-block">تسوّقي الآن</a>
+</div></div></section>
+<section class="section" id="categories">
+  <div class="section-head"><div><h2>تسوّقي حسب القسم</h2><div class="sub">اختاري القسم المفضل لديكِ</div></div></div>
+  <div class="categories">
+    <button class="cat active" onclick="filterCategory('الكل',this)"><span>✿</span>كل المنتجات</button>
+    <button class="cat" onclick="filterCategory('المكياج',this)"><span>💄</span>المكياج</button>
+    <button class="cat" onclick="filterCategory('العناية بالبشرة',this)"><span>🧴</span>العناية بالبشرة</button>
+    <button class="cat" onclick="filterCategory('العطور',this)"><span>🌸</span>العطور</button>
+  </div>
+</section>
+<section class="section" id="products">
+  <div class="section-head"><div><h2>منتجاتنا</h2><div class="sub">أضيفي المنتجات إلى سلتك واطلبي عبر واتساب</div></div></div>
+  <div class="tools"><input id="search" placeholder="ابحثي عن منتج..." oninput="renderProducts()"><select id="sort" onchange="renderProducts()"><option value="">ترتيب المنتجات</option><option value="low">السعر: الأقل أولاً</option><option value="high">السعر: الأعلى أولاً</option></select></div>
+  <div class="products" id="productsGrid"></div>
+  <p class="note" id="productsNote">لم تتم إضافة منتجات بعد. ترقبي منتجاتنا قريباً.</p>
+</section>
+</main>
+<footer id="contact"><div class="footer-brand">COSMETIC WD</div><p>كوزمتك ود • جمالكِ يبدأ من هنا</p><p>للطلب والاستفسار عبر واتساب: 07732475972</p><small>© 2026 COSMETIC WD. جميع الحقوق محفوظة.</small></footer>
+
+<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><div class="panel">
+  <div class="panel-head"><h2>سلة المشتريات</h2><button class="close" onclick="closeCart()">✕</button></div>
+  <div id="cartItems"></div><div class="total"><span>المجموع</span><span id="cartTotal">0 د.ع</span></div>
+  <h3>معلومات التوصيل</h3>
+  <label class="field"><span>الاسم الكامل</span><input id="customerName" placeholder="اسم الزبونة"></label>
+  <label class="field"><span>رقم الهاتف</span><input id="customerPhone" type="tel" placeholder="07xxxxxxxxx"></label>
+  <label class="field"><span>المحافظة</span><select id="governorate"><option value="">اختاري المحافظة</option><option>بغداد</option><option>واسط</option><option>البصرة</option><option>نينوى</option><option>أربيل</option><option>السليمانية</option><option>دهوك</option><option>كركوك</option><option>ديالى</option><option>الأنبار</option><option>بابل</option><option>كربلاء</option><option>النجف</option><option>القادسية</option><option>المثنى</option><option>ذي قار</option><option>ميسان</option><option>صلاح الدين</option></select></label>
+  <label class="field"><span>العنوان بالتفصيل</span><input id="customerAddress" placeholder="المنطقة، أقرب نقطة دالة، الزقاق..."></label>
+  <label class="field"><span>ملاحظات (اختياري)</span><input id="customerNotes" placeholder="أي تفاصيل إضافية"></label>
+  <button class="checkout" onclick="sendOrder()">إرسال الطلب عبر واتساب</button>
+  <p class="note">سيتم فتح واتساب برسالة تحتوي على تفاصيل طلبك. لا يتم تأكيد الطلب إلا بعد التواصل مع المتجر.</p>
+</div></div>
+
+<script>
+const SUPABASE_URL = "https://fyhpygitydceaudmwsle.supabase.co";
+const SUPABASE_KEY = "sb_publishable_xk2u8PDHySTVmlrOdfIa2A__U7Ztmh8";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const WHATSAPP_NUMBER = "9647732475972";
+let products = [];
+let cart = {}; let activeCategory = "الكل";
+const money = n => new Intl.NumberFormat("ar-IQ").format(n) + " د.ع";
+function escapeHtml(value){return String(value??"").replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function loadProducts(){
+ const grid=document.getElementById('productsGrid');
+ grid.innerHTML='<div class="empty">جارٍ تحميل المنتجات...</div>';
+ const {data,error}=await db.from('products').select('id,name,category,price,emoji,image').order('created_at',{ascending:false});
+ if(error){grid.innerHTML='<div class="empty">تعذر تحميل المنتجات حالياً. يرجى المحاولة لاحقاً.</div>';console.error(error);return}
+ products=data||[];renderProducts();updateCart();
+ const note=document.getElementById('productsNote'); if(note) note.style.display=products.length?'none':'block';
+}
+function renderProducts(){
+ let q=document.getElementById("search").value.trim().toLowerCase();
+ let sort=document.getElementById("sort").value;
+ let list=products.filter(p=>(activeCategory==="الكل"||p.category===activeCategory)&&p.name.toLowerCase().includes(q));
+ if(sort==="low")list.sort((a,b)=>a.price-b.price); if(sort==="high")list.sort((a,b)=>b.price-a.price);
+ document.getElementById("productsGrid").innerHTML=list.map(p=>`<article class="product"><div class="photo">${p.image?`<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" onerror="this.parentElement.textContent='${escapeHtml(p.emoji||"🛍")}'">`:escapeHtml(p.emoji||"🛍")}</div><div class="product-info"><div class="tag">${escapeHtml(p.category)}</div><h3>${escapeHtml(p.name)}</h3><div class="price">${money(p.price)}</div><button class="add" onclick="addToCart(${Number(p.id)})">أضيفي إلى السلة +</button></div></article>`).join("") || '<div class="empty">لا توجد منتجات مطابقة.</div>';
+}
+function filterCategory(cat,el){activeCategory=cat;document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));el.classList.add("active");renderProducts()}
+function addToCart(id){cart[id]=(cart[id]||0)+1;updateCart()}
+function cartCount(){return Object.values(cart).reduce((a,b)=>a+b,0)}
+function total(){return products.reduce((s,p)=>s+p.price*(cart[p.id]||0),0)}
+function updateCart(){
+ document.getElementById("cartCount").textContent=cartCount();
+ let items=products.filter(p=>cart[p.id]);
+ document.getElementById("cartItems").innerHTML=items.length?items.map(p=>`<div class="cartrow"><div><b>${escapeHtml(p.name)}</b><div class="note">${money(p.price)} للقطعة</div></div><div class="qty"><button onclick="changeQty(${Number(p.id)},-1)">−</button>${cart[p.id]}<button onclick="changeQty(${Number(p.id)},1)">+</button></div><b>${money(p.price*cart[p.id])}</b></div>`).join(""):'<div class="empty">السلة فارغة حالياً 🛍</div>';
+ document.getElementById("cartTotal").textContent=money(total());
+}
+function changeQty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];updateCart()}
+function openCart(){updateCart();document.getElementById("cartOverlay").classList.add("show")}
+function closeCart(){document.getElementById("cartOverlay").classList.remove("show")}
+function sendOrder(){
+ let items=products.filter(p=>cart[p.id]);
+ if(!items.length){alert("السلة فارغة. أضيفي منتجاً أولاً.");return}
+ let name=document.getElementById("customerName").value.trim(),phone=document.getElementById("customerPhone").value.trim(),gov=document.getElementById("governorate").value,address=document.getElementById("customerAddress").value.trim(),notes=document.getElementById("customerNotes").value.trim();
+ if(!name||!phone||!gov||!address){alert("يرجى إكمال الاسم ورقم الهاتف والمحافظة والعنوان.");return}
+ let lines=items.map(p=>`• ${p.name} × ${cart[p.id]} = ${money(p.price*cart[p.id])}`).join("\n");
+ let msg=`طلب جديد من متجر COSMETIC WD\n\nالاسم: ${name}\nرقم الهاتف: ${phone}\nالمحافظة: ${gov}\nالعنوان: ${address}\n\nالمنتجات:\n${lines}\n\nالمجموع: ${money(total())}\nالدفع: عند الاستلام${notes?`\nملاحظات: ${notes}`:""}\n\nيرجى تأكيد الطلب والتوصيل.`;
+ window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,"_blank");
+}
+loadProducts();
+</script>
+</body></html>
