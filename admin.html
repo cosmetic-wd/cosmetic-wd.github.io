@@ -1,31 +1,112 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f8eeee"><title>إدارة WD COSMETICS</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f8eeee"><title>إدارة WD COSMETICS</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2'"></script>
 <style>
-:root{--rose:#b87983;--dark:#87545e;--pink:#f8eeee;--cream:#fffaf7;--ink:#49383b;--line:#eadcda}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Tahoma,Arial,sans-serif}.wrap{max-width:850px;margin:35px auto;padding:0 16px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px}h1,h2{color:#69464e}input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:white;font:inherit;margin:6px 0 13px}label{font-size:13px}.btn{border:0;background:var(--dark);color:white;border-radius:10px;padding:12px 18px;font:inherit;cursor:pointer}.secondary{background:#f5e8e8;color:var(--dark)}.danger{background:#a33}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.item{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center}.muted{font-size:12px;color:#88777a;line-height:1.8}.hidden{display:none!important}.status{padding:10px;background:#f8eeee;border-radius:9px;margin:12px 0}.item button{margin:3px}.top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
-</style></head><body><main class="wrap"><div class="top"><div><h1>WD COSMETICS</h1><div class="muted">لوحة إدارة المتجر الخاصة</div></div><a href="./" class="muted">العودة إلى المتجر ←</a></div>
-<section id="login" class="card"><h2>تسجيل دخول المدير</h2><p class="muted">الدخول مخصص للبريد الإداري المعتمد فقط.</p><label>البريد الإلكتروني</label><input id="email" type="email" value="atrab0156@gmail.com" autocomplete="username"><label>كلمة المرور</label><input id="password" type="password" autocomplete="current-password" placeholder="كلمة مرور حساب Supabase"><button class="btn" id="loginBtn">تسجيل الدخول</button> <button class="btn secondary" id="forgotBtn" type="button">نسيت كلمة المرور؟</button><p class="muted">إذا لم تنشئ حساب المدير بعد، أنشئه من Supabase Dashboard ثم ارجع إلى هنا. لا تشارك كلمة المرور مع أي شخص.</p><div id="loginStatus" class="status hidden"></div></section><section id="recovery" class="card hidden"><h2>تعيين كلمة مرور جديدة</h2><p class="muted">أدخل كلمة المرور الجديدة لحساب إدارة المتجر.</p><label>كلمة المرور الجديدة</label><input id="newPassword" type="password" autocomplete="new-password" placeholder="8 أحرف على الأقل"><label>تأكيد كلمة المرور</label><input id="confirmPassword" type="password" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور"><button class="btn" id="savePasswordBtn">حفظ كلمة المرور الجديدة</button><div id="recoveryStatus" class="status hidden"></div></section>
-<section id="manager" class="hidden"><div class="card"><div class="top"><h2>إضافة / تعديل منتج</h2><button class="btn secondary" id="logoutBtn">تسجيل الخروج</button></div><input id="productId" type="hidden"><label>اسم المنتج</label><input id="name" placeholder="مثلاً: كريم مرطب"><label>القسم</label><select id="category"><option>المكياج</option><option>العناية بالبشرة</option><option>العطور</option><option>العناية بالشعر</option><option>إكسسوارات</option></select><label>السعر بالدينار العراقي</label><input id="price" type="number" min="1" step="250" placeholder="15000"><label>صورة المنتج</label><input id="imageFile" type="file" accept="image/*"><div class="muted" id="currentImage"></div><label>رمز بديل عند عدم وجود صورة</label><input id="emoji" maxlength="8" value="💄"><div class="row"><button class="btn" id="saveBtn">حفظ المنتج</button><button class="btn secondary" id="resetBtn">منتج جديد / تفريغ</button></div><div id="saveStatus" class="status hidden"></div></div>
-<div class="card"><h2>المنتجات الحالية</h2><div id="productsList" class="muted">جارٍ التحميل...</div></div></section></main>
+:root{--rose:#b87983;--dark:#87545e;--pink:#f8eeee;--cream:#fffaf7;--ink:#49383b;--line:#eadcda}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Tahoma,Arial,sans-serif}.wrap{max-width:950px;margin:24px auto;padding:0 14px}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin:15px 0;box-shadow:0 5px 22px #87545e0b}h1,h2{color:#69464e;margin-top:0}.top,.row,.item{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.muted{font-size:12px;color:#88777a;line-height:1.8}label{display:block;font-size:13px;margin:10px 0 5px}input,select{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;margin:0 0 8px;color:var(--ink)}.btn{border:0;background:var(--dark);color:white;border-radius:10px;padding:12px 17px;font:inherit;cursor:pointer}.btn:disabled{opacity:.5}.secondary{background:#f5e8e8;color:var(--dark)}.danger{background:#a33}.status{padding:11px;background:#f8eeee;border-radius:10px;margin:12px 0;line-height:1.8;white-space:pre-wrap}.hidden{display:none!important}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.item{padding:12px 0;border-bottom:1px solid var(--line)}.item-info{flex:1;min-width:160px}.thumb{width:58px;height:58px;object-fit:cover;border-radius:10px;background:#f8eeee}.actions{display:flex;gap:6px}.actions button{padding:8px 10px}.filehint{font-size:12px;color:#88777a}.wide{width:100%}@media(max-width:560px){.grid{grid-template-columns:1fr}.card{padding:16px}.wrap{margin:12px auto}}
+</style></head><body><main class="wrap">
+<div class="top"><div><h1>WD COSMETICS</h1><div class="muted">لوحة إدارة المتجر الخاصة</div></div><a href="./" class="muted">العودة إلى المتجر ←</a></div>
+<section id="login" class="card"><h2>تسجيل دخول المدير</h2><p class="muted">هذه الصفحة مخصصة لصاحب المتجر فقط.</p><label>البريد الإلكتروني</label><input id="email" type="email" value="atrab0156@gmail.com" autocomplete="username"><label>كلمة المرور</label><input id="password" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور"><div class="row"><button class="btn" id="loginBtn" type="button">تسجيل الدخول</button><button class="btn secondary" id="forgotBtn" type="button">نسيت كلمة المرور؟</button></div><div id="loginStatus" class="status hidden" role="status"></div></section>
+<section id="otpBox" class="card hidden"><h2>التحقق من البريد الإلكتروني</h2><p class="muted">أدخل رمز التحقق المكوّن من 6 أرقام الذي وصلك إلى بريدك.</p><label>رمز التحقق</label><input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"><div class="grid"><div><label>كلمة المرور الجديدة</label><input id="newPassword" type="password" autocomplete="new-password" placeholder="8 أحرف على الأقل"></div><div><label>تأكيد كلمة المرور</label><input id="confirmPassword" type="password" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور"></div></div><button class="btn wide" id="verifyBtn" type="button">التحقق وحفظ كلمة المرور</button><div id="otpStatus" class="status hidden" role="status"></div></section>
+<section id="manager" class="hidden">
+<div class="card"><div class="top"><h2 id="formTitle">إضافة منتج جديد</h2><button class="btn secondary" id="logoutBtn" type="button">تسجيل الخروج</button></div><input id="productId" type="hidden">
+<label>اسم المنتج</label><input id="name" maxlength="160" placeholder="مثلاً: كريم مرطب">
+<div class="grid"><div><label>القسم</label><select id="category"><option>المكياج</option><option>العناية بالبشرة</option><option>العطور</option><option>العناية بالشعر</option><option>إكسسوارات</option></select></div><div><label>السعر بالدينار العراقي</label><input id="price" type="number" min="1" step="250" placeholder="15000"></div></div>
+<div class="grid"><div><label>الكمية المتوفرة</label><input id="quantity" type="number" min="0" step="1" value="1" placeholder="مثلاً: 10"></div><div><label>رمز بديل عند عدم وجود صورة</label><input id="emoji" maxlength="8" value="💄"></div></div>
+<label>صورة المنتج</label><input id="imageFile" type="file" accept="image/*"><div class="filehint" id="currentImage">يمكنك رفع صورة من الهاتف.</div>
+<div class="row" style="margin-top:12px"><button class="btn" id="saveBtn" type="button">حفظ المنتج</button><button class="btn secondary" id="resetBtn" type="button">تفريغ الحقول</button></div><div id="saveStatus" class="status hidden" role="status"></div></div>
+<div class="card"><div class="top"><h2>المنتجات والمخزون</h2><button class="btn secondary" id="refreshBtn" type="button">تحديث القائمة</button></div><div id="productsList" class="muted">جارٍ التحميل...</div></div>
+</section></main>
 <script>
-const URL="https://lvwzndwqfhnehjpxafei.supabase.co";const KEY="sb_publishable_Vk42Kpd5hBmLGgcQdRvfjg_0BUsD9hW";const OWNER="atrab0156@gmail.com";const supabase=window.supabase.createClient(URL,KEY);let rows=[];
-const $=id=>document.getElementById(id);const money=n=>new Intl.NumberFormat('ar-IQ').format(n)+' د.ع';
-function status(id,msg){$(id).textContent=msg;$(id).classList.remove('hidden')}
-async function checkSession(){const {data}=await supabase.auth.getSession();if(data.session){if((data.session.user.email||'').toLowerCase()!==OWNER){await supabase.auth.signOut();status('loginStatus','هذا الحساب غير مخول لإدارة المتجر.');return}showManager()} }
-function showManager(){$('login').classList.add('hidden');$('manager').classList.remove('hidden');loadRows()}
-function showRecovery(){ $('login').classList.add('hidden'); $('manager').classList.add('hidden'); $('recovery').classList.remove('hidden'); }
-$('forgotBtn').onclick=async()=>{const email=$('email').value.trim().toLowerCase();if(email!==OWNER){status('loginStatus','اكتب البريد الإداري الصحيح أولاً.');return}const btn=$('forgotBtn');btn.disabled=true;status('loginStatus','جارٍ إرسال رابط إعادة تعيين كلمة المرور...');try{const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+'/admin.html'});if(error)status('loginStatus','تعذر إرسال الرابط: '+error.message);else status('loginStatus','تم إرسال رابط إعادة تعيين كلمة المرور. افتح أحدث رسالة ثم اضغط الرابط.')}catch(e){status('loginStatus','حدث خطأ: '+e.message)}finally{btn.disabled=false}};
-$('savePasswordBtn').onclick=async()=>{const p=$('newPassword').value;const q=$('confirmPassword').value;if(p.length<8){status('recoveryStatus','اجعل كلمة المرور 8 أحرف على الأقل.');return}if(p!==q){status('recoveryStatus','كلمتا المرور غير متطابقتين.');return}const btn=$('savePasswordBtn');btn.disabled=true;try{const {error}=await supabase.auth.updateUser({password:p});if(error){status('recoveryStatus','تعذر تغيير كلمة المرور: '+error.message);return}await supabase.auth.signOut();$('recovery').classList.add('hidden');$('login').classList.remove('hidden');$('newPassword').value='';$('confirmPassword').value='';status('loginStatus','تم تغيير كلمة المرور بنجاح. سجّل الدخول بكلمة المرور الجديدة.')}catch(e){status('recoveryStatus','حدث خطأ: '+e.message)}finally{btn.disabled=false}};
-supabase.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY')showRecovery()});
-
-$('loginBtn').onclick=async()=>{const btn=$('loginBtn');btn.disabled=true;status('loginStatus','جارٍ التحقق من بيانات الدخول...');try{if(!window.supabase||!supabase.auth){throw new Error('تعذر تحميل خدمة تسجيل الدخول. حدّث الصفحة وحاول مجدداً.')}const email=$('email').value.trim().toLowerCase();if(email!==OWNER){status('loginStatus','هذا البريد غير مخول.');return}const {data,error}=await supabase.auth.signInWithPassword({email,password:$('password').value});if(error){status('loginStatus','تعذر تسجيل الدخول: '+error.message);return}if(!data||!data.session){status('loginStatus','لم يتم إنشاء جلسة دخول. تحقق من البريد وكلمة المرور.');return}showManager()}catch(e){status('loginStatus','حدث خطأ: '+(e&&e.message?e.message:'تعذر الاتصال.'))}finally{btn.disabled=false}};
-$('logoutBtn').onclick=async()=>{await supabase.auth.signOut();$('manager').classList.add('hidden');$('login').classList.remove('hidden');$('password').value=''};
-async function loadRows(){const {data,error}=await supabase.from('products').select('*').order('created_at',{ascending:false});if(error){$('productsList').textContent='خطأ في تحميل المنتجات: '+error.message;return}rows=data||[];$('productsList').innerHTML=rows.map(p=>`<div class="item"><div><b>${esc(p.name)}</b><div class="muted">${money(p.price)} • ${esc(p.category)}</div></div><div><button class="btn secondary" onclick="edit(${p.id})">تعديل</button><button class="btn danger" onclick="removeProduct(${p.id})">حذف</button></div></div>`).join('')||'لا توجد منتجات بعد.'}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function reset(){ $('productId').value='';$('name').value='';$('category').value='المكياج';$('price').value='';$('imageFile').value='';$('emoji').value='💄';$('currentImage').textContent='';$('saveStatus').classList.add('hidden') }
-$('resetBtn').onclick=reset;
-window.edit=id=>{const p=rows.find(x=>x.id===id);if(!p)return;$('productId').value=p.id;$('name').value=p.name;$('category').value=p.category;$('price').value=p.price;$('emoji').value=p.emoji||'🛍';$('currentImage').textContent=p.image?'الصورة الحالية محفوظة.':'لا توجد صورة حالية.';window.scrollTo({top:0,behavior:'smooth'})};
-$('saveBtn').onclick=async()=>{const id=$('productId').value;const name=$('name').value.trim();const price=Number($('price').value);if(!name||!Number.isFinite(price)||price<=0){status('saveStatus','أدخل اسم المنتج وسعراً صحيحاً.');return}let image=rows.find(p=>String(p.id)===id)?.image||null;const file=$('imageFile').files[0];if(file){if(file.size>5*1024*1024){status('saveStatus','حجم الصورة يجب ألا يتجاوز 5 ميغابايت.');return}const ext=(file.name.split('.').pop()||'jpg').replace(/[^a-z0-9]/gi,'').toLowerCase();const path=crypto.randomUUID()+'.'+ext;const {error:upErr}=await supabase.storage.from('wd-product-images').upload(path,file,{upsert:false,contentType:file.type});if(upErr){status('saveStatus','فشل رفع الصورة: '+upErr.message);return}image=supabase.storage.from('wd-product-images').getPublicUrl(path).data.publicUrl}
-const payload={name,category:$('category').value,price,emoji:$('emoji').value.trim()||'🛍',image};let result=id?await supabase.from('products').update(payload).eq('id',Number(id)):await supabase.from('products').insert(payload);if(result.error){status('saveStatus','لم يتم الحفظ: '+result.error.message);return}status('saveStatus','تم حفظ المنتج.');reset();await loadRows()};
-window.removeProduct=async id=>{if(!confirm('هل تريد حذف هذا المنتج؟'))return;const {error}=await supabase.from('products').delete().eq('id',id);if(error){alert('تعذر الحذف: '+error.message);return}loadRows()};
-checkSession();
+(function(){
+'use strict';
+const URL='https://lvwzndwqfhnehjpxafei.supabase.co';
+const KEY='sb_publishable_Vk42Kpd5hBmLGgcQdRvfjg_0BUsD9hW';
+const OWNER='atrab0156@gmail.com';
+const $=id=>document.getElementById(id);
+const show=(id,msg)=>{$(id).textContent=msg;$(id).classList.remove('hidden')};
+const hide=id=>$(id).classList.add('hidden');
+const money=n=>new Intl.NumberFormat('ar-IQ').format(Number(n)||0)+' د.ع';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let db=null,rows=[];
+function view(which){['login','otpBox','manager'].forEach(id=>$(id).classList.toggle('hidden',id!==which))}
+function manager(){view('manager');loadRows()}
+async function init(){
+ if(!window.supabase||!window.supabase.createClient){show('loginStatus','تعذر تحميل خدمة الدخول. تحقق من اتصال الإنترنت ثم حدّث الصفحة.');return}
+ db=window.supabase.createClient(URL,KEY);
+ $('loginBtn').addEventListener('click',login);
+ $('forgotBtn').addEventListener('click',sendCode);
+ $('verifyBtn').addEventListener('click',verifyCode);
+ $('saveBtn').addEventListener('click',saveProduct);
+ $('resetBtn').addEventListener('click',resetForm);
+ $('refreshBtn').addEventListener('click',loadRows);
+ $('logoutBtn').addEventListener('click',logout);
+ db.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_IN'&&session?.user?.email?.toLowerCase()===OWNER)manager()});
+ const {data,error}=await db.auth.getSession();
+ if(error){show('loginStatus','تعذر فحص جلسة الدخول: '+error.message);return}
+ if(data.session?.user?.email?.toLowerCase()===OWNER)manager();
+ else if(data.session)await db.auth.signOut();
+}
+async function login(){
+ const btn=$('loginBtn');btn.disabled=true;hide('loginStatus');
+ try{const email=$('email').value.trim().toLowerCase();if(email!==OWNER){show('loginStatus','هذا البريد ليس البريد الإداري المعتمد.');return}
+ const {data,error}=await db.auth.signInWithPassword({email,password:$('password').value});
+ if(error)show('loginStatus','تعذر تسجيل الدخول: '+error.message);
+ else if(data.session&&data.user.email.toLowerCase()===OWNER)manager();
+ else{await db.auth.signOut();show('loginStatus','الحساب غير مخول لإدارة المتجر.')}
+ }catch(e){show('loginStatus','حدث خطأ: '+(e.message||e))}finally{btn.disabled=false}
+}
+async function sendCode(){
+ const btn=$('forgotBtn');btn.disabled=true;hide('loginStatus');
+ try{const email=$('email').value.trim().toLowerCase();if(email!==OWNER){show('loginStatus','تأكد من كتابة البريد الإداري الصحيح.');return}
+ const {error}=await db.auth.resetPasswordForEmail(email);
+ if(error)show('loginStatus','تعذر إرسال الرمز: '+error.message);
+ else{view('otpBox');show('otpStatus','أرسلنا طلب رمز الاستعادة إلى بريدك. افتح أحدث رسالة من Supabase واستخدم الرمز المكوّن من 6 أرقام.')}
+ }catch(e){show('loginStatus','حدث خطأ: '+(e.message||e))}finally{btn.disabled=false}
+}
+async function verifyCode(){
+ const btn=$('verifyBtn');btn.disabled=true;hide('otpStatus');
+ try{const email=$('email').value.trim().toLowerCase(),token=$('otp').value.trim(),p=$('newPassword').value,q=$('confirmPassword').value;
+ if(!/^\d{6}$/.test(token)){show('otpStatus','أدخل رمز التحقق المكوّن من 6 أرقام.');return}
+ if(p.length<8){show('otpStatus','كلمة المرور يجب أن تكون 8 أحرف على الأقل.');return}
+ if(p!==q){show('otpStatus','كلمتا المرور غير متطابقتين.');return}
+ const {error}=await db.auth.verifyOtp({email,token,type:'recovery'});
+ if(error){show('otpStatus','الرمز غير صحيح أو انتهت صلاحيته: '+error.message);return}
+ const {error:updateError}=await db.auth.updateUser({password:p});
+ if(updateError){show('otpStatus','تم التحقق لكن تعذر حفظ كلمة المرور: '+updateError.message);return}
+ await db.auth.signOut();$('password').value='';$('otp').value='';$('newPassword').value='';$('confirmPassword').value='';
+ view('login');show('loginStatus','تم تغيير كلمة المرور بنجاح. سجّل الدخول الآن بكلمة المرور الجديدة.');
+ }catch(e){show('otpStatus','حدث خطأ: '+(e.message||e))}finally{btn.disabled=false}
+}
+async function logout(){await db.auth.signOut();view('login');$('password').value=''}
+async function loadRows(){
+ $('productsList').textContent='جارٍ تحميل المنتجات...';
+ const {data,error}=await db.from('products').select('*').order('created_at',{ascending:false});
+ if(error){$('productsList').textContent='تعذر تحميل المنتجات: '+error.message;return}
+ rows=data||[];
+ $('productsList').innerHTML=rows.map(p=>'<div class="item">'+(p.image?'<img class="thumb" src="'+esc(p.image)+'" alt="">':'<div class="thumb" style="display:grid;place-items:center;font-size:25px">'+esc(p.emoji||'🛍')+'</div>')+'<div class="item-info"><b>'+esc(p.name)+'</b><div class="muted">'+money(p.price)+' • '+esc(p.category)+' • الكمية: '+Number(p.quantity||0)+'</div></div><div class="actions"><button class="btn secondary" type="button" data-edit="'+p.id+'">تعديل</button><button class="btn danger" type="button" data-delete="'+p.id+'">حذف</button></div></div>').join('')||'لا توجد منتجات بعد. أضف أول منتج من النموذج أعلاه.';
+ $('productsList').querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>edit(Number(b.dataset.edit))));
+ $('productsList').querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>removeProduct(Number(b.dataset.delete))));
+}
+function resetForm(){ $('productId').value='';$('name').value='';$('category').value='المكياج';$('price').value='';$('quantity').value='1';$('emoji').value='💄';$('imageFile').value='';$('currentImage').textContent='يمكنك رفع صورة من الهاتف.';$('formTitle').textContent='إضافة منتج جديد';hide('saveStatus')}
+function edit(id){const p=rows.find(x=>Number(x.id)===id);if(!p)return;$('productId').value=p.id;$('name').value=p.name;$('category').value=p.category;$('price').value=p.price;$('quantity').value=p.quantity??0;$('emoji').value=p.emoji||'🛍';$('currentImage').textContent=p.image?'توجد صورة محفوظة؛ اختر صورة جديدة لاستبدالها.':'لا توجد صورة حالية.';$('formTitle').textContent='تعديل المنتج';window.scrollTo({top:0,behavior:'smooth'})}
+async function saveProduct(){
+ const btn=$('saveBtn');btn.disabled=true;hide('saveStatus');
+ try{const id=$('productId').value,name=$('name').value.trim(),price=Number($('price').value),quantity=Number($('quantity').value);
+ if(!name||!Number.isInteger(price)||price<=0){show('saveStatus','أدخل اسم المنتج وسعراً صحيحاً بالدينار.');return}
+ if(!Number.isInteger(quantity)||quantity<0){show('saveStatus','أدخل كمية صحيحة (صفر أو أكثر).');return}
+ let image=rows.find(p=>String(p.id)===id)?.image||null;const file=$('imageFile').files[0];
+ if(file){if(file.size>5*1024*1024){show('saveStatus','حجم الصورة يجب ألا يتجاوز 5 ميغابايت.');return}
+ const ext=(file.name.split('.').pop()||'jpg').replace(/[^a-z0-9]/gi,'').toLowerCase()||'jpg';const path=crypto.randomUUID()+'.'+ext;
+ const {error:upErr}=await db.storage.from('wd-product-images').upload(path,file,{upsert:false,contentType:file.type||'image/jpeg'});
+ if(upErr){show('saveStatus','فشل رفع الصورة: '+upErr.message);return}
+ image=db.storage.from('wd-product-images').getPublicUrl(path).data.publicUrl}
+ const payload={name,category:$('category').value,price,quantity,emoji:$('emoji').value.trim()||'🛍',image};
+ const result=id?await db.from('products').update(payload).eq('id',Number(id)):await db.from('products').insert(payload);
+ if(result.error){show('saveStatus','لم يتم الحفظ: '+result.error.message);return}
+ show('saveStatus','تم حفظ المنتج بنجاح.');resetForm();await loadRows();
+ }catch(e){show('saveStatus','حدث خطأ أثناء الحفظ: '+(e.message||e))}finally{btn.disabled=false}
+}
+async function removeProduct(id){if(!confirm('هل تريد حذف هذا المنتج نهائياً؟'))return;const {error}=await db.from('products').delete().eq('id',id);if(error){alert('تعذر الحذف: '+error.message);return}await loadRows()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
 </script></body></html>
