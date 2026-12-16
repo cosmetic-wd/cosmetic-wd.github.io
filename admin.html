@@ -28,7 +28,7 @@ const show=(id,msg)=>{$(id).textContent=msg;$(id).classList.remove('hidden')};
 const hide=id=>$(id).classList.add('hidden');
 const money=n=>new Intl.NumberFormat('ar-IQ').format(Number(n)||0)+' د.ع';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let db=null,rows=[];
+let db=null,rows=[],recovering=false;
 function view(which){['login','otpBox','resetBox','manager'].forEach(id=>$(id).classList.toggle('hidden',id!==which))}
 function manager(){view('manager');loadRows()}
 async function init(){
@@ -41,10 +41,10 @@ async function init(){
  $('resetBtn').addEventListener('click',resetForm);
  $('refreshBtn').addEventListener('click',loadRows);
  $('logoutBtn').addEventListener('click',logout);
- db.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'&&session?.user?.email?.toLowerCase()===OWNER){view('resetBox')}else if(event==='SIGNED_IN'&&session?.user?.email?.toLowerCase()===OWNER){manager()}});
+ db.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'&&session?.user?.email?.toLowerCase()===OWNER){recovering=true;view('resetBox')}else if(event==='SIGNED_IN'&&session?.user?.email?.toLowerCase()===OWNER){manager()}});
  const {data,error}=await db.auth.getSession();
  if(error){show('loginStatus','تعذر فحص جلسة الدخول: '+error.message);return}
- if(data.session?.user?.email?.toLowerCase()===OWNER)manager();
+ if(data.session?.user?.email?.toLowerCase()===OWNER&&!recovering)manager();
  else if(data.session)await db.auth.signOut();
 }
 async function login(){
