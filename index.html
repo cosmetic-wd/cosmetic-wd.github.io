@@ -71,7 +71,7 @@ footer{background:#f4e7e5;padding:30px 22px;text-align:center;color:#76585e;marg
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-<div class="topbar">توصيل لجميع محافظات العراق • الطلب والدفع عند الاستلام</div>
+<div class="topbar">توصيل لجميع محافظات العراق • الدفع عند الاستلام أو إلكترونياً (تحويل مصرفي / ماستر كارد)</div>
 <header><div class="nav">
   <a class="brand" href="#">COSMETIC WD<small>كوزمتك ود</small></a>
   <nav class="navlinks"><a href="#home">الرئيسية</a><a href="#categories">الأقسام</a><a href="#products">المنتجات</a><a href="#contact">تواصل معنا</a></nav>
@@ -125,7 +125,7 @@ footer{background:#f4e7e5;padding:30px 22px;text-align:center;color:#76585e;marg
   <label class="field"><span>العنوان بالتفصيل</span><input id="customerAddress" placeholder="المنطقة، أقرب نقطة دالة، الزقاق..."></label>
   <label class="field"><span>ملاحظات (اختياري)</span><input id="customerNotes" placeholder="أي تفاصيل إضافية"></label>
   <button class="checkout" onclick="sendOrder()">إرسال الطلب عبر واتساب</button>
-  <p class="note">سيتم فتح واتساب برسالة تحتوي على تفاصيل طلبك. لا يتم تأكيد الطلب إلا بعد التواصل مع المتجر.</p>
+  <p class="note">💳 يتوفر الدفع الإلكتروني عبر التحويل المصرفي أو بطاقة ماستر كارد. تواصلي معنا عبر واتساب للحصول على تفاصيل الدفع وتأكيد الطلب. كما يتوفر الدفع عند الاستلام.</p>
 </div></div>
 
 <script>
@@ -179,7 +179,7 @@ function sendOrder(){
  let name=document.getElementById("customerName").value.trim(),phone=document.getElementById("customerPhone").value.trim(),gov=document.getElementById("governorate").value,address=document.getElementById("customerAddress").value.trim(),notes=document.getElementById("customerNotes").value.trim();
  if(!name||!phone||!gov||!address){alert("يرجى إكمال الاسم ورقم الهاتف والمحافظة والعنوان.");return}
  let lines=items.map(p=>`• ${p.name} × ${cart[p.id]} = ${money(p.price*cart[p.id])}`).join("\n");
- let msg=`طلب جديد من متجر COSMETIC WD\n\nالاسم: ${name}\nرقم الهاتف: ${phone}\nالمحافظة: ${gov}\nالعنوان: ${address}\n\nالمنتجات:\n${lines}\n\nالمجموع: ${money(total())}\nالدفع: عند الاستلام${notes?`\nملاحظات: ${notes}`:""}\n\nيرجى تأكيد الطلب والتوصيل.`;
+ let msg=`طلب جديد من متجر COSMETIC WD\n\nالاسم: ${name}\nرقم الهاتف: ${phone}\nالمحافظة: ${gov}\nالعنوان: ${address}\n\nالمنتجات:\n${lines}\n\nالمجموع: ${money(total())}\nالدفع: عند الاستلام أو إلكترونياً (تحويل مصرفي / ماستر كارد) — يتم الاتفاق على طريقة الدفع وتفاصيلها مع المتجر عبر واتساب${notes?`\nملاحظات: ${notes}`:""}\n\nيرجى تأكيد الطلب والتوصيل.`;
  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,"_blank");
 }
 loadProducts();
