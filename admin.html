@@ -36,7 +36,7 @@ async function init(){
  db=window.supabase.createClient(URL,KEY);
  $('loginBtn').addEventListener('click',login);
  $('forgotBtn').addEventListener('click',sendCode);
- $('verifyBtn').addEventListener('click',verifyCode);
+ $('verifyBtn').addEventListener('click',verifyCode);$('saveResetBtn').addEventListener('click',saveNewPassword);
  $('saveBtn').addEventListener('click',saveProduct);
  $('resetBtn').addEventListener('click',resetForm);
  $('refreshBtn').addEventListener('click',loadRows);
