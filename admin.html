@@ -7,7 +7,8 @@
 <div class="top"><div><h1>WD COSMETICS</h1><div class="muted">لوحة إدارة المتجر الخاصة</div></div><a href="./" class="muted">العودة إلى المتجر ←</a></div>
 <section id="login" class="card"><h2>تسجيل دخول المدير</h2><p class="muted">هذه الصفحة مخصصة لصاحب المتجر فقط.</p><label>البريد الإلكتروني</label><input id="email" type="email" value="atrab0156@gmail.com" autocomplete="username"><label>كلمة المرور</label><input id="password" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور"><div class="row"><button class="btn" id="loginBtn" type="button">تسجيل الدخول</button><button class="btn secondary" id="forgotBtn" type="button">نسيت كلمة المرور؟</button></div><div id="loginStatus" class="status hidden" role="status"></div></section>
 <section id="otpBox" class="card hidden"><h2>التحقق من البريد الإلكتروني</h2><p class="muted">أدخل رمز التحقق المكوّن من 6 أرقام الذي وصلك إلى بريدك.</p><label>رمز التحقق</label><input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"><div class="grid"><div><label>كلمة المرور الجديدة</label><input id="newPassword" type="password" autocomplete="new-password" placeholder="8 أحرف على الأقل"></div><div><label>تأكيد كلمة المرور</label><input id="confirmPassword" type="password" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور"></div></div><button class="btn wide" id="verifyBtn" type="button">التحقق وحفظ كلمة المرور</button><div id="otpStatus" class="status hidden" role="status"></div></section>
-<section id="manager" class="hidden">
+<section id="resetBox" class="card hidden"><h2>تعيين كلمة مرور جديدة</h2><p class="muted">أدخل كلمة مرور جديدة لحساب إدارة المتجر.</p><label>كلمة المرور الجديدة</label><input id="resetPassword" type="password" autocomplete="new-password" placeholder="8 أحرف على الأقل"><label>تأكيد كلمة المرور</label><input id="resetPasswordConfirm" type="password" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور"><button class="btn wide" id="saveResetBtn" type="button">حفظ كلمة المرور الجديدة</button><div id="resetStatus" class="status hidden" role="status"></div></section>
+ <section id="manager" class="hidden">
 <div class="card"><div class="top"><h2 id="formTitle">إضافة منتج جديد</h2><button class="btn secondary" id="logoutBtn" type="button">تسجيل الخروج</button></div><input id="productId" type="hidden">
 <label>اسم المنتج</label><input id="name" maxlength="160" placeholder="مثلاً: كريم مرطب">
 <div class="grid"><div><label>القسم</label><select id="category"><option>المكياج</option><option>العناية بالبشرة</option><option>العطور</option><option>العناية بالشعر</option><option>إكسسوارات</option></select></div><div><label>السعر بالدينار العراقي</label><input id="price" type="number" min="1" step="250" placeholder="15000"></div></div>
@@ -28,7 +29,7 @@ const hide=id=>$(id).classList.add('hidden');
 const money=n=>new Intl.NumberFormat('ar-IQ').format(Number(n)||0)+' د.ع';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let db=null,rows=[];
-function view(which){['login','otpBox','manager'].forEach(id=>$(id).classList.toggle('hidden',id!==which))}
+function view(which){['login','otpBox','resetBox','manager'].forEach(id=>$(id).classList.toggle('hidden',id!==which))}
 function manager(){view('manager');loadRows()}
 async function init(){
  if(!window.supabase||!window.supabase.createClient){show('loginStatus','تعذر تحميل خدمة الدخول. تحقق من اتصال الإنترنت ثم حدّث الصفحة.');return}
@@ -63,6 +64,20 @@ async function sendCode(){
  else{view('otpBox');show('otpStatus','أرسلنا طلب رمز الاستعادة إلى بريدك. افتح أحدث رسالة من Supabase واستخدم الرمز المكوّن من 6 أرقام.')}
  }catch(e){show('loginStatus','حدث خطأ: '+(e.message||e))}finally{btn.disabled=false}
 }
+async function saveNewPassword(){
+  const btn=$('saveResetBtn');btn.disabled=true;hide('resetStatus');
+  try{
+   const p=$('resetPassword').value,q=$('resetPasswordConfirm').value;
+   if(p.length<8){show('resetStatus','كلمة المرور يجب أن تكون 8 أحرف على الأقل.');return}
+   if(p!==q){show('resetStatus','كلمتا المرور غير متطابقتين.');return}
+   const {data,error}=await db.auth.getUser();
+   if(error||data.user?.email?.toLowerCase()!==OWNER){show('resetStatus','رابط الاستعادة غير صالح أو انتهت صلاحيته. اطلب رابطاً جديداً.');return}
+   const {error:updateError}=await db.auth.updateUser({password:p});
+   if(updateError){show('resetStatus','تعذر حفظ كلمة المرور: '+updateError.message);return}
+   await db.auth.signOut();$('resetPassword').value='';$('resetPasswordConfirm').value='';
+   view('login');show('loginStatus','تم تغيير كلمة المرور بنجاح. أدخل كلمة المرور الجديدة لتسجيل الدخول.');
+  }catch(e){show('resetStatus','حدث خطأ: '+(e.message||e))}finally{btn.disabled=false}
+ }
 async function verifyCode(){
  const btn=$('verifyBtn');btn.disabled=true;hide('otpStatus');
  try{const email=$('email').value.trim().toLowerCase(),token=$('otp').value.trim(),p=$('newPassword').value,q=$('confirmPassword').value;
