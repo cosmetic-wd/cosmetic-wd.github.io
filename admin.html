@@ -41,7 +41,7 @@ async function init(){
  $('resetBtn').addEventListener('click',resetForm);
  $('refreshBtn').addEventListener('click',loadRows);
  $('logoutBtn').addEventListener('click',logout);
- db.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_IN'&&session?.user?.email?.toLowerCase()===OWNER)manager()});
+ db.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'&&session?.user?.email?.toLowerCase()===OWNER){view('resetBox')}else if(event==='SIGNED_IN'&&session?.user?.email?.toLowerCase()===OWNER){manager()}});
  const {data,error}=await db.auth.getSession();
  if(error){show('loginStatus','تعذر فحص جلسة الدخول: '+error.message);return}
  if(data.session?.user?.email?.toLowerCase()===OWNER)manager();
@@ -59,9 +59,9 @@ async function login(){
 async function sendCode(){
  const btn=$('forgotBtn');btn.disabled=true;hide('loginStatus');
  try{const email=$('email').value.trim().toLowerCase();if(email!==OWNER){show('loginStatus','تأكد من كتابة البريد الإداري الصحيح.');return}
- const {error}=await db.auth.resetPasswordForEmail(email);
+ const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:'https://cosmetic-wd.github.io/admin.html'});
  if(error)show('loginStatus','تعذر إرسال الرمز: '+error.message);
- else{view('otpBox');show('otpStatus','أرسلنا طلب رمز الاستعادة إلى بريدك. افتح أحدث رسالة من Supabase واستخدم الرمز المكوّن من 6 أرقام.')}
+ else{show('loginStatus','أرسلنا رابط استعادة كلمة المرور إلى بريدك. افتح أحدث رسالة واضغط Reset Password؛ ستعود إلى صفحة الإدارة لتعيين كلمة مرور جديدة.');}
  }catch(e){show('loginStatus','حدث خطأ: '+(e.message||e))}finally{btn.disabled=false}
 }
 async function saveNewPassword(){
