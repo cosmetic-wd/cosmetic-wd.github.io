@@ -53,6 +53,12 @@ footer{background:#f4e7e5;padding:30px 22px;text-align:center;color:#76585e;marg
 .admin-actions{display:flex;gap:6px;flex-shrink:0}.admin-actions button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 9px;cursor:pointer;color:#76585e}
 .admin-actions .delete{color:#a33;border-color:#e7caca}
 .note{font-size:12px;color:var(--muted);line-height:1.8}
+.details-btn{width:100%;border:1px solid var(--line);background:#fff;color:#76585e;border-radius:10px;padding:9px;margin-bottom:7px;cursor:pointer}
+.details-overlay{display:none;position:fixed;inset:0;background:#24171999;z-index:20;justify-content:center;align-items:center;padding:15px}
+.details-overlay.show{display:flex}
+.details-panel{background:#fffaf7;border-radius:20px;width:min(520px,100%);max-height:90vh;overflow:auto;padding:20px}
+.details-photo{width:100%;max-height:300px;object-fit:contain;background:#f7e9e8;border-radius:14px;margin-bottom:15px}
+.details-description{white-space:pre-wrap;line-height:1.9;color:#705d61;margin:12px 0 18px}
 @media(max-width:800px){.navlinks{display:none}.products{grid-template-columns:repeat(2,1fr)}.categories{grid-template-columns:repeat(2,1fr)}.hero-inner{min-height:270px;padding:30px 7%}.product .photo{height:155px}}
 @media(max-width:420px){.products{gap:10px}.product-info{padding:10px}.product h3{font-size:13px}.product .photo{height:135px}.brand{font-size:20px}}
 
@@ -107,6 +113,8 @@ footer{background:#f4e7e5;padding:30px 22px;text-align:center;color:#76585e;marg
 </div>
 <p>للطلب والاستفسار عبر واتساب: 07732475972</p><small>© 2026 COSMETIC WD. جميع الحقوق محفوظة.</small></footer>
 
+<div class="details-overlay" id="productDetailsOverlay" onclick="if(event.target===this)closeProductDetails()"><div class="details-panel"><div class="panel-head"><h2 id="detailName">تفاصيل المنتج</h2><button class="close" onclick="closeProductDetails()">✕</button></div><div id="detailContent"></div></div></div>
+
 <div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><div class="panel">
   <div class="panel-head"><h2>سلة المشتريات</h2><button class="close" onclick="closeCart()">✕</button></div>
   <div id="cartItems"></div><div class="total"><span>المجموع</span><span id="cartTotal">0 د.ع</span></div>
@@ -132,7 +140,7 @@ function escapeHtml(value){return String(value??"").replace(/[&<>\"']/g,c=>({"&"
 async function loadProducts(){
  const grid=document.getElementById('productsGrid');
  grid.innerHTML='<div class="empty">جارٍ تحميل المنتجات...</div>';
- const {data,error}=await db.from('products').select('id,name,category,suitable_for,price,emoji,image,quantity').order('created_at',{ascending:false});
+ const {data,error}=await db.from('products').select('id,name,category,description,suitable_for,price,emoji,image,quantity').order('created_at',{ascending:false});
  if(error){grid.innerHTML='<div class="empty">تعذر تحميل المنتجات حالياً. يرجى المحاولة لاحقاً.</div>';console.error(error);return}
  products=data||[];renderProducts();updateCart();
  const note=document.getElementById('productsNote'); if(note) note.style.display=products.length?'none':'block';
@@ -142,8 +150,16 @@ function renderProducts(){
  let sort=document.getElementById("sort").value;
  let list=products.filter(p=>(activeCategory==="الكل"||p.category===activeCategory)&&p.name.toLowerCase().includes(q));
  if(sort==="low")list.sort((a,b)=>a.price-b.price); if(sort==="high")list.sort((a,b)=>b.price-a.price);
- document.getElementById("productsGrid").innerHTML=list.map(p=>`<article class="product"><div class="photo">${p.image?`<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" onerror="this.parentElement.textContent='${escapeHtml(p.emoji||"🛍")}'">`:escapeHtml(p.emoji||"🛍")}</div><div class="product-info"><div class="tag">${escapeHtml(p.category)}</div><h3>${escapeHtml(p.name)}</h3>${p.suitable_for?'<div class="note">مناسب لـ: '+escapeHtml(p.suitable_for)+'</div>':''}<div class="price">${money(p.price)}</div><div class="note">${Number(p.quantity||0)>0?`المتوفر: ${Number(p.quantity)} قطعة`:"نفدت الكمية"}</div><button class="add" ${Number(p.quantity||0)<=0?"disabled":""} onclick="addToCart(${Number(p.id)})">${Number(p.quantity||0)>0?"أضيفي إلى السلة +":"غير متوفر حالياً"}</button></div></article>`).join("") || '<div class="empty">لا توجد منتجات مطابقة.</div>';
+ document.getElementById("productsGrid").innerHTML=list.map(p=>`<article class="product"><div class="photo">${p.image?`<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" onerror="this.parentElement.textContent='${escapeHtml(p.emoji||"🛍")}'">`:escapeHtml(p.emoji||"🛍")}</div><div class="product-info"><div class="tag">${escapeHtml(p.category)}</div><h3>${escapeHtml(p.name)}</h3>${p.suitable_for?'<div class="note">مناسب لـ: '+escapeHtml(p.suitable_for)+'</div>':''}<div class="price">${money(p.price)}</div><button class="details-btn" onclick="openProductDetails(${Number(p.id)})">قراءة الوصف والتفاصيل</button><div class="note">${Number(p.quantity||0)>0?`المتوفر: ${Number(p.quantity)} قطعة`:"نفدت الكمية"}</div><button class="add" ${Number(p.quantity||0)<=0?"disabled":""} onclick="addToCart(${Number(p.id)})">${Number(p.quantity||0)>0?"أضيفي إلى السلة +":"غير متوفر حالياً"}</button></div></article>`).join("") || '<div class="empty">لا توجد منتجات مطابقة.</div>';
 }
+function openProductDetails(id){
+ const p=products.find(x=>Number(x.id)===Number(id));if(!p)return;
+ document.getElementById("detailName").textContent=p.name;
+ const photo=p.image?'<img class="details-photo" src="'+escapeHtml(p.image)+'" alt="'+escapeHtml(p.name)+'">':'<div class="details-photo" style="height:180px;display:grid;place-items:center;font-size:55px">'+escapeHtml(p.emoji||"🛍")+'</div>';
+ document.getElementById("detailContent").innerHTML=photo+'<div class="tag">'+escapeHtml(p.category)+'</div><div class="price">'+money(p.price)+'</div>'+(p.suitable_for?'<p class="note">مناسب لـ: '+escapeHtml(p.suitable_for)+'</p>':'')+'<div class="details-description">'+(p.description?escapeHtml(p.description):'لا يوجد وصف مضاف لهذا المنتج حالياً.')+'</div><div class="note">'+(Number(p.quantity||0)>0?'المتوفر: '+Number(p.quantity)+' قطعة':'نفدت الكمية')+'</div><button class="add" '+(Number(p.quantity||0)<=0?'disabled':'')+' onclick="addToCart('+Number(p.id)+');closeProductDetails()">'+(Number(p.quantity||0)>0?'أضيفي إلى السلة +':'غير متوفر حالياً')+'</button>';
+ document.getElementById("productDetailsOverlay").classList.add("show");
+}
+function closeProductDetails(){document.getElementById("productDetailsOverlay").classList.remove("show")}
 function filterCategory(cat,el){activeCategory=cat;document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));el.classList.add("active");renderProducts()}
 function addToCart(id){let p=products.find(x=>Number(x.id)===Number(id));if(!p)return;let available=Number(p.quantity||0);if((cart[id]||0)>=available){alert("عذراً، الكمية المتوفرة من هذا المنتج هي "+available+" فقط.");return}cart[id]=(cart[id]||0)+1;updateCart()}
 function cartCount(){return Object.values(cart).reduce((a,b)=>a+b,0)}
