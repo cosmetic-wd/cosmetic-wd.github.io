@@ -13,6 +13,7 @@
 <label>اسم المنتج</label><input id="name" maxlength="160" placeholder="مثلاً: كريم مرطب">
 <div class="grid"><div><label>القسم</label><select id="category"><option>المكياج</option><option>العناية بالبشرة</option><option>العطور</option><option>العناية بالشعر</option><option>إكسسوارات</option><option>العناية بالجسم</option></select></div><div><label>السعر بالدينار العراقي</label><input id="price" type="number" min="1" step="250" placeholder="15000"></div></div>
 <label>نوع البشرة أو الشعر المناسب</label><input id="suitableFor" maxlength="180" placeholder="مثلاً: البشرة الدهنية، البشرة المختلطة، الشعر الجاف">
+<label>وصف المنتج (يظهر للزبائن عند فتح المنتج)</label><textarea id="description" rows="5" maxlength="3000" placeholder="اكتب تفاصيل المنتج، فوائده، طريقة الاستخدام، الحجم أو أي معلومات مهمة..." style="width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;color:var(--ink);resize:vertical"></textarea>
 <div class="grid"><div><label>الكمية المتوفرة</label><input id="quantity" type="number" min="0" step="1" value="1" placeholder="مثلاً: 10"></div><div><label>رمز بديل عند عدم وجود صورة</label><input id="emoji" maxlength="8" value="💄"></div></div>
 <label>صورة المنتج</label><input id="imageFile" type="file" accept="image/*"><div class="filehint" id="currentImage">يمكنك رفع صورة من الهاتف.</div>
 <div class="row" style="margin-top:12px"><button class="btn" id="saveBtn" type="button">حفظ المنتج</button><button class="btn secondary" id="resetBtn" type="button">تفريغ الحقول</button></div><div id="saveStatus" class="status hidden" role="status"></div></div>
@@ -99,12 +100,12 @@ async function loadRows(){
  const {data,error}=await db.from('products').select('*').order('created_at',{ascending:false});
  if(error){$('productsList').textContent='تعذر تحميل المنتجات: '+error.message;return}
  rows=data||[];
- $('productsList').innerHTML=rows.map(p=>'<div class="item">'+(p.image?'<img class="thumb" src="'+esc(p.image)+'" alt="">':'<div class="thumb" style="display:grid;place-items:center;font-size:25px">'+esc(p.emoji||'🛍')+'</div>')+'<div class="item-info"><b>'+esc(p.name)+'</b><div class="muted">'+money(p.price)+' • '+esc(p.category)+' • '+(p.suitable_for?'مناسب لـ: '+esc(p.suitable_for)+' • ':'')+'الكمية: '+Number(p.quantity||0)+'</div></div><div class="actions"><button class="btn secondary" type="button" data-edit="'+p.id+'">تعديل</button><button class="btn danger" type="button" data-delete="'+p.id+'">حذف</button></div></div>').join('')||'لا توجد منتجات بعد. أضف أول منتج من النموذج أعلاه.';
+ $('productsList').innerHTML=rows.map(p=>'<div class="item">'+(p.image?'<img class="thumb" src="'+esc(p.image)+'" alt="">':'<div class="thumb" style="display:grid;place-items:center;font-size:25px">'+esc(p.emoji||'🛍')+'</div>')+'<div class="item-info"><b>'+esc(p.name)+'</b><div class="muted">'+money(p.price)+' • '+esc(p.category)+' • '+(p.suitable_for?'مناسب لـ: '+esc(p.suitable_for)+' • ':'')+(p.description?'الوصف: '+esc(p.description.slice(0,90))+' • ':'')+'الكمية: '+Number(p.quantity||0)+'</div></div><div class="actions"><button class="btn secondary" type="button" data-edit="'+p.id+'">تعديل</button><button class="btn danger" type="button" data-delete="'+p.id+'">حذف</button></div></div>').join('')||'لا توجد منتجات بعد. أضف أول منتج من النموذج أعلاه.';
  $('productsList').querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>edit(Number(b.dataset.edit))));
  $('productsList').querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>removeProduct(Number(b.dataset.delete))));
 }
-function resetForm(){ $('productId').value='';$('name').value='';$('category').value='المكياج';$('suitableFor').value='';$('price').value='';$('quantity').value='1';$('emoji').value='💄';$('imageFile').value='';$('currentImage').textContent='يمكنك رفع صورة من الهاتف.';$('formTitle').textContent='إضافة منتج جديد';hide('saveStatus')}
-function edit(id){const p=rows.find(x=>Number(x.id)===id);if(!p)return;$('productId').value=p.id;$('name').value=p.name;$('category').value=p.category;$('suitableFor').value=p.suitable_for||'';$('price').value=p.price;$('quantity').value=p.quantity??0;$('emoji').value=p.emoji||'🛍';$('currentImage').textContent=p.image?'توجد صورة محفوظة؛ اختر صورة جديدة لاستبدالها.':'لا توجد صورة حالية.';$('formTitle').textContent='تعديل المنتج';window.scrollTo({top:0,behavior:'smooth'})}
+function resetForm(){ $('productId').value='';$('name').value='';$('category').value='المكياج';$('suitableFor').value='';$('description').value='';$('price').value='';$('quantity').value='1';$('emoji').value='💄';$('imageFile').value='';$('currentImage').textContent='يمكنك رفع صورة من الهاتف.';$('formTitle').textContent='إضافة منتج جديد';hide('saveStatus')}
+function edit(id){const p=rows.find(x=>Number(x.id)===id);if(!p)return;$('productId').value=p.id;$('name').value=p.name;$('category').value=p.category;$('suitableFor').value=p.suitable_for||'';$('description').value=p.description||'';$('price').value=p.price;$('quantity').value=p.quantity??0;$('emoji').value=p.emoji||'🛍';$('currentImage').textContent=p.image?'توجد صورة محفوظة؛ اختر صورة جديدة لاستبدالها.':'لا توجد صورة حالية.';$('formTitle').textContent='تعديل المنتج';window.scrollTo({top:0,behavior:'smooth'})}
 async function saveProduct(){
  const btn=$('saveBtn');btn.disabled=true;hide('saveStatus');
  try{const id=$('productId').value,name=$('name').value.trim(),price=Number($('price').value),quantity=Number($('quantity').value);
@@ -116,7 +117,7 @@ async function saveProduct(){
  const {error:upErr}=await db.storage.from('wd-product-images').upload(path,file,{upsert:false,contentType:file.type||'image/jpeg'});
  if(upErr){show('saveStatus','فشل رفع الصورة: '+upErr.message);return}
  image=db.storage.from('wd-product-images').getPublicUrl(path).data.publicUrl}
- const payload={name,category:$('category').value,suitable_for:$('suitableFor').value.trim()||null,price,quantity,emoji:$('emoji').value.trim()||'🛍',image};
+ const payload={name,category:$('category').value,description:$('description').value.trim()||null,suitable_for:$('suitableFor').value.trim()||null,price,quantity,emoji:$('emoji').value.trim()||'🛍',image};
  const result=id?await db.from('products').update(payload).eq('id',Number(id)):await db.from('products').insert(payload);
  if(result.error){show('saveStatus','لم يتم الحفظ: '+result.error.message);return}
  show('saveStatus','تم حفظ المنتج بنجاح.');resetForm();await loadRows();
