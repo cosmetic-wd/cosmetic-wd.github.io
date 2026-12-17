@@ -9,6 +9,9 @@ on:
       - 'app/**'
       - '.github/workflows/build-apk.yml'
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -29,6 +32,20 @@ jobs:
 
       - name: Build debug APK
         run: gradle assembleDebug
+
+
+      - name: Publish APK on the store website
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk WD-COSMETICS.apk
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add WD-COSMETICS.apk
+          if git diff --cached --quiet; then
+            echo "APK is already up to date"
+          else
+            git commit -m "Publish latest WD COSMETICS APK"
+            git push
+          fi
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
